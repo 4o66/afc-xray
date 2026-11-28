@@ -135,6 +135,7 @@ most sensitive.
 | `tools/build_masks.sh` | Renders the whole pipeline again with `MASK=1` in a mirror root and copies the color masks (`m_<file>`) next to each image. |
 | `tools/section.py` | Render the section and the moving layers. A NumPy z-buffer renderer that draws cut faces hatched. |
 | `tools/path_data.py`, `tools/sprites.py`, `tools/build_page.py` | Filament path data, sprite cutting, and page assembly. |
+| `tools/tool_stn_cutaways.py`, `tools/guidler_stop.py` | Section drawings of where the filament sits for AFC's `tool_stn` (dual switch, single switch, ramming) on the FilamATrix CW2 with the Rapido V2 UHF, written to `build/tool_stn/`; and the guidler-stop analysis of where a ramming load stalls at the gears. Used in the AFC documentation. |
 | `tools/sweep/` | Runs the page's heat model headless and sweeps `retract_length` per material. |
 | `cad/` | Meshes extracted from the CAD (see licenses). |
 

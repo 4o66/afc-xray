@@ -76,6 +76,12 @@ directed by the repository owner:
   Inferred: the v1.1 spooler-to-extruder tube (not in the v1.1 CAD; a smooth curve between the fittings) and the
   extruder-to-hub tube lengths (171 mm outer lanes, 101 mm inner, from the BoxTurtle build guide). The prep switch is SPDT, so which state change reads as triggered is set by its wiring (NO or NC)
   and the config, not by the mechanism (the owner, issue #47).
+- **tool_stn cutaways** (`tools/tool_stn_cutaways.py`, `tools/guidler_stop.py`): written by Claude Opus 5.5 for the AFC
+  documentation, with an AI agent doing the drawing. The owner set what each panel shows, the "verge of extruding"
+  definition (confirmed by AFC's developers) and the rule that a setup's missing sensors are not drawn. The script
+  asserts the labeling rules (no label over a part section, the filament, another label or a leader line) before it
+  writes. The predicted values were tested on the owner's printer; both switch setups measured 1.5 mm longer and
+  ramming about 5 mm longer, and the images say so in a footnote.
 - **v1.0 hub:** taken from the `BT-1.0` release's assembly and moved into the v1.1 hubs' frame by a rigid fit of the
   hardware the two share (bearing, switch body and levers, screw): residuals under 0.001 mm. Its own ECAS04 collets give
   its socket axes. They also agree with the socket position fitted for the load-only hub to 0.34 mm.
