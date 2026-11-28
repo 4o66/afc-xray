@@ -30,6 +30,17 @@ One tab each. The hardware choices at the top of the page apply to all of them.
   the feeder and the prep rollers to the gears, the lane homing to the load sensor, `dist_hub` to its parking spot short
   of the hub switch, through the hub at the next toolchange, back after an unload, LANE_UNLOAD, and out. The prep
   trigger swings, the gears turn, the load sensor's bearing moves, and the hub view follows the same filament.
+- **Calibration:** AFC's calibration routines as they are on AFC's DEV branch (newer than v1.2.0-5, not yet released),
+  picked from a list. `CALIBRATE_AFC LANE=` measures `dist_hub` (load sensor to hub switch, less `hub_clear_move_dis`) on
+  the lane and hub views; `CALIBRATE_AFC BOWDEN=` measures `afc_bowden_length` (hub switch to the toolhead sensor, or to
+  the buffer's advance switch). Three guided prompts are walked through press by press on the toolhead:
+  `AFC_TOOL_STN_CALIBRATION` (`tool_stn`), `AFC_TOOL_STN_UNLOAD_CALIBRATION` (`tool_stn_unload`, after a real cut) and
+  `AFC_CUTTER_CALIBRATION` (`retract_length`, less its `MARGIN`). The narration gives the value each would save on the
+  hardware chosen, and two things the code does that are easy to miss: on DEV, `tool_stn` is counted from `tool_start`
+  while a full load on a dual-switch body counts it from after the `tool_end` steps (30 mm on this toolhead), and the
+  `tool_stn_unload` calibration restores by moving `tool_stn`, not the distance it measured. For the cutter routine the
+  page assumes the melt stays in the hotend while the solid filament lifts off it, and says so; its heat model cannot
+  settle that. Links: `#cal-hub`, `#cal-bowden`, `#cal-stn`, `#cal-unload`, `#cal-cutter`.
 
 For clarity the animations use a short bowden: 100 mm from the hub to the TurtleNeck and 100 mm on to the toolhead,
 or 100 mm from the hub/buffer combo to the toolhead (343 mm and 143 mm in all). The narration says so and gives the

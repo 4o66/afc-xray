@@ -137,6 +137,7 @@ dialog#help .x{float:right}
 <button type="button" role="tab" id="t-load" data-op="load" aria-selected="false">Toolhead load</button>
 <button type="button" role="tab" id="t-jam" data-op="jam" aria-selected="false">Jam detection</button>
 <button type="button" role="tab" id="t-lane" data-op="lane" aria-selected="false">Spool load and eject</button>
+<button type="button" role="tab" id="t-cal" data-op="cal" aria-selected="false">Calibration</button>
 </nav>
 <div class="wrap">
 <div class="figs">
@@ -189,16 +190,18 @@ dialog#help .x{float:right}
 </div>
 <div class="tune">
 <h3>Settings</h3>
-<div class="row" data-ops="change load jam"><label for="k-mat">Material</label><select id="k-mat"><option value="PLA">PLA</option><option value="ABS">ABS</option><option value="PETG">PETG</option><option value="ASA" selected>ASA</option></select><output id="o-mat" for="k-mat"></output></div>
-<div class="row" data-ops="change load"><label for="k-start">Starting values</label><select id="k-start"><option value="afc" selected>AFC defaults</option><option value="at">Armored Turtle table, this hotend</option></select><output id="o-start" for="k-start"></output></div>
-<div class="row" data-ops="change load"><label for="k-ret">retract_length (cut)</label><div class="rng"><input type="range" id="k-ret" min="0" max="25" step="0.5" value="20"><span class="def" style="left:calc(80.000% + -4.80px)" title="AFC default: 20 mm"></span></div><output id="o-ret" for="k-ret"></output></div>
-<div class="row" data-ops="change load"><label for="k-push">pushback_length</label><div class="rng"><input type="range" id="k-push" min="0" max="25" step="0.5" value="15"><span class="def" style="left:calc(60.000% + -1.60px)" title="AFC default: 15 mm"></span></div><output id="o-push" for="k-push"></output></div>
-<div class="row" data-ops="change load"><label for="k-cmd">cut_move_dist</label><div class="rng"><input type="range" id="k-cmd" min="4" max="13" step="0.5" value="8.5"><span class="def" style="left:calc(50.000% + 0.00px)" title="AFC default: 8.5 mm"></span></div><output id="o-cmd" for="k-cmd"></output></div>
+<div class="row" data-ops="cal" id="row-cal"><label for="k-cal">Routine</label><select id="k-cal"><option value="hub" selected>CALIBRATE_AFC LANE: dist_hub</option><option value="bowden">CALIBRATE_AFC BOWDEN: afc_bowden_length</option><option value="stn">AFC_TOOL_STN_CALIBRATION: tool_stn</option><option value="unload">AFC_TOOL_STN_UNLOAD_CALIBRATION: tool_stn_unload</option><option value="cutter">AFC_CUTTER_CALIBRATION: retract_length</option></select><output></output></div>
+<div class="row" data-ops="change load jam cal" data-cal="stn unload cutter"><label for="k-mat">Material</label><select id="k-mat"><option value="PLA">PLA</option><option value="ABS">ABS</option><option value="PETG">PETG</option><option value="ASA" selected>ASA</option></select><output id="o-mat" for="k-mat"></output></div>
+<div class="row" data-ops="change load cal" data-cal="stn unload"><label for="k-start">Starting values</label><select id="k-start"><option value="afc" selected>AFC defaults</option><option value="at">Armored Turtle table, this hotend</option></select><output id="o-start" for="k-start"></output></div>
+<div class="row" data-ops="change load cal" data-cal="stn unload"><label for="k-ret">retract_length (cut)</label><div class="rng"><input type="range" id="k-ret" min="0" max="25" step="0.5" value="20"><span class="def" style="left:calc(80.000% + -4.80px)" title="AFC default: 20 mm"></span></div><output id="o-ret" for="k-ret"></output></div>
+<div class="row" data-ops="change load cal" data-cal="stn unload"><label for="k-push">pushback_length</label><div class="rng"><input type="range" id="k-push" min="0" max="25" step="0.5" value="15"><span class="def" style="left:calc(60.000% + -1.60px)" title="AFC default: 15 mm"></span></div><output id="o-push" for="k-push"></output></div>
+<div class="row" data-ops="change load cal" data-cal="stn unload cutter"><label for="k-cmd">cut_move_dist</label><div class="rng"><input type="range" id="k-cmd" min="4" max="13" step="0.5" value="8.5"><span class="def" style="left:calc(50.000% + 0.00px)" title="AFC default: 8.5 mm"></span></div><output id="o-cmd" for="k-cmd"></output></div>
 <div class="row" data-ops="change load"><label for="k-slr">Slicer toolchange retract</label><div class="rng"><input type="range" id="k-slr" min="0" max="5" step="0.1" value="1.5"></div><output id="o-slr" for="k-slr"></output></div>
 <div class="row" data-ops="jam"><label for="k-jam">Part</label><select id="k-jam"><option value="hb" selected>I: jam at the heat break</option><option value="nozzle">I (variant): nozzle clog</option><option value="spool">II: tangled spool</option></select><output></output></div>
 <div class="row" data-ops="jam"><label for="k-sens">filament_error_sensitivity</label><div class="rng"><input type="range" id="k-sens" min="0" max="10" step="1" value="0"><span class="def" style="left:calc(0% + 6px)" title="AFC default: 0 (off)"></span></div><output id="o-sens" for="k-sens"></output></div>
-<div class="row" data-ops="change load jam lane"><label for="k-lane">Lane (hub view)</label><select id="k-lane"><option value="1" selected>Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select><output></output></div>
-<div class="row" data-ops="change load jam"><label for="k-tau">Heat time constant</label><div class="rng"><input type="range" id="k-tau" min="0.5" max="8" step="0.5" value="3"></div><output id="o-tau" for="k-tau"></output></div>
+<div class="row" data-ops="cal" data-cal="cutter"><label for="k-margin">MARGIN (cutter calibration)</label><div class="rng"><input type="range" id="k-margin" min="0" max="20" step="1" value="10"><span class="def" style="left:calc(50.000% + 0.00px)" title="AFC default: 10 mm"></span></div><output id="o-margin" for="k-margin"></output></div>
+<div class="row" data-ops="change load jam lane cal" data-cal="hub bowden stn"><label for="k-lane">Lane (hub view)</label><select id="k-lane"><option value="1" selected>Lane 1</option><option value="2">Lane 2</option><option value="3">Lane 3</option><option value="4">Lane 4</option></select><output></output></div>
+<div class="row" data-ops="change load jam cal" data-cal="stn unload cutter"><label for="k-tau">Heat time constant</label><div class="rng"><input type="range" id="k-tau" min="0.5" max="8" step="0.5" value="3"></div><output id="o-tau" for="k-tau"></output></div>
 <p class="hint"><span class="defkey" aria-hidden="true"></span>Red arrows mark AFC's shipped defaults (v1.2.0-5), which the sliders start at. Changing a slider reruns the sequence from the start. The slicer retract (example 1.5 mm) and AFC's 2 mm quick pull are fixed. <button type="button" class="linkbtn" id="b-help">Where do I find these settings?</button></p>
 <div class="ctrl"><button id="b-reset" type="button">Reset to AFC defaults</button></div>
 </div>
@@ -259,6 +262,10 @@ dialog#help .x{float:right}
 <dd><code>AFC/AFC.cfg</code>, section <code>[AFC]</code>.</dd>
 <dt>The slicer's toolchange retract</dt>
 <dd>Not an AFC setting. In OrcaSlicer: Printer settings, Extruder, "Retraction when switching material", Length.</dd>
+<dt>dist_hub, afc_bowden_length (Calibration tab)</dt>
+<dd><code>dist_hub</code>: <code>AFC/AFC_Turtle_1.cfg</code>, section <code>[AFC_stepper laneN]</code>. <code>afc_bowden_length</code> and <code>afc_unload_bowden_length</code>: the hub's section, <code>[AFC_hub ...]</code>. <code>CALIBRATE_AFC</code> writes both for you; <code>SET_HUB_DIST</code> and <code>SET_BOWDEN_LENGTH</code> change them until the next restart.</dd>
+<dt>tool_stn, tool_stn_unload (Calibration tab)</dt>
+<dd><code>AFC/AFC_Hardware.cfg</code>, section <code>[AFC_extruder extruder]</code>. The guided calibrations write them for you.</dd>
 <dt>Starting values for your hotend</dt>
 <dd>Armored Turtle's <a href="https://github.com/ArmoredTurtle/AT-Documentation/blob/main/docs/initial-startup/06-hotend-values.md">hotend values</a> page lists retract and pushback lengths by hotend and extruder.</dd>
 </dl>
@@ -342,7 +349,7 @@ function Tw(z){ if (z <= BLOCK_TOP) return TP; if (z <= SINK_BOT) return TP + (9
 function tcolor(T){ const st = [[40,[47,174,79]],[Math.max(45, TG - 40),[47,174,79]],[TG,[242,194,48]],[(TG + TL) / 2,[240,138,36]],[TL,[217,58,43]],[TP,[163,18,42]]];
   if (T <= st[0][0]) return st[0][1]; for (let i = 1; i < st.length; i++) if (T <= st[i][0]){ const [a, ca] = st[i-1], [b, cb] = st[i], u = (T - a)/(b - a); return ca.map((v, j) => Math.round(v + (cb[j] - v)*u)); } return st[st.length-1][1]; }
 // ---- the sequence ----
-const FACTORY = {ret: 20, push: 15, cmd: 8.5, tau: 3, mat: "ASA", body: "dual", hot: "rapido_v2_uhf", blade: "ldo", slr: 1.5, band: false, buf: "tn", sens: 0, jam: "hb", lane: 1, see: 100, lext: "v11"};   // AFC v1.2.0-5 shipped AFC_Macro_Vars.cfg; tau is the heat model's
+const FACTORY = {ret: 20, push: 15, cmd: 8.5, tau: 3, mat: "ASA", body: "dual", hot: "rapido_v2_uhf", blade: "ldo", slr: 1.5, band: false, buf: "tn", sens: 0, jam: "hb", lane: 1, see: 100, lext: "v11", cal: "hub", margin: 10};   // AFC v1.2.0-5 shipped AFC_Macro_Vars.cfg; tau is the heat model's
 let P = Object.assign({}, FACTORY);
 function changeSteps(){
   const R = P.ret, Q = P.push;
@@ -399,7 +406,8 @@ const BUF_TRAVEL_OF = () => BB().travel, BUF_TRIG_OF = () => BB().trig;
 // switch feedback keeps it between its switches, rubber band or not); at the toolhead load, collapsed if a buffer-sensed
 // unload left it so, or if something pulls it closed once the filament is free (the combo's springs, the rubber band)
 const springs = () => bufKind() === "bt" || (P.band && bufKind() === "tn");
-const bufStart = () => (OP === "load" && (BODIES[P.body].buffer || springs())) ? 0 : BB().travel / 2;
+const fromUnload = () => OP === "load" || (OP === "cal" && (P.cal === "bowden" || P.cal === "stn"));
+const bufStart = () => (fromUnload() && (BODIES[P.body].buffer || springs())) ? 0 : BB().travel / 2;
 const bufMoves = () => { const s0 = bufStart(); return s0 <= BUF_TRIG_OF() ? 0 : Math.ceil((s0 - BUF_TRIG_OF()) / SHORT_MOVE); };
 // motion segments: E = filament at the toolhead (+ toward the nozzle), X = extruder motor, L = lane motor. The buffer takes up
 // the difference between what the lane feeds and what moves on into the toolhead, between its end stops.
@@ -423,7 +431,7 @@ function layout(){
     if (sg.k === "e" || sg.k === "cutrip"){ F += sg.E; X += sg.X; L += sg.L; B = Math.max(0, Math.min(BT, B + sg.L - sg.E)); }
     if (sg.relax && springs()){ sg.Bend = 0; B = 0; }
     sg.t1 = t; sg.F1 = F; sg.X1 = X; sg.L1 = L; sg.B1 = B; sg.step = i; SEGS.push(sg); });
-    st.t1 = t; st.F1 = F; st.X1 = X; st.anim = st.segs.reduce((a, s) => a + s.anim, 0); });
+    st.t1 = t; st.F1 = F; st.X1 = X; st.L1 = L; st.anim = st.segs.reduce((a, s) => a + s.anim, 0); });
   T_END = t;
 }
 function segAt(t){ for (const sg of SEGS) if (t <= sg.t1) return sg; return SEGS[SEGS.length - 1]; }
@@ -433,7 +441,7 @@ const laneUp = t => -along(t, "F0", "F1"), extPos = t => along(t, "X0", "X1"), l
 function bufDX(t){ if (!SEGS.length) return bufStart(); const sg = segAt(t), f = fracOf(sg, t);
   if (sg.Bend != null) return sg.B0 + (sg.Bend - sg.B0) * Math.min(1, f * 3);   // the return springs close it quickly
   return Math.max(0, Math.min(BUF_TRAVEL_OF(), sg.B0 + f * ((sg.L1 - sg.L0) - (sg.F1 - sg.F0)))); }
-function armAng(t){ for (const sg of SEGS){ if (t < sg.t0 || t > sg.t1) continue; if (sg.k === "cut" || sg.k === "cutrip") return armFromPush(headS(t - sg.t0, sg.k === "cutrip") - PIN_PARK_DIST); } return 0; }
+function armAng(t){ if (calIs("cutter")) return view.calArm || 0; for (const sg of SEGS){ if (t < sg.t0 || t > sg.t1) continue; if (sg.k === "cut" || sg.k === "cutrip") return armFromPush(headS(t - sg.t0, sg.k === "cutrip") - PIN_PARK_DIST); } return 0; }
 const smooth = a => a*a*(3 - 2*a);
 // ---- simulation state: pieces of filament as chains of nodes (z, T), z along the path ----
 const SIM = {};
@@ -458,12 +466,13 @@ function simStep(t1){
   while (SIM.t < t1 - 1e-9){
     const dt = Math.min(H, t1 - SIM.t), tn = SIM.t + dt;
     // cut when the blade passes the filament
-    if (OP === "change" && !SIM.cut && BLADE_TIP0 + slideDx(armAng(tn)) >= cx(BLADE_Z) + W0 / 2) cutAt(BLADE_Z);   // only a blade that gets all the way through severs it
+    if ((OP === "change" || calIs("unload")) && !SIM.cut && BLADE_TIP0 + slideDx(armAng(tn)) >= cx(BLADE_Z) + W0 / 2) cutAt(BLADE_Z);   // only a blade that gets all the way through severs it
+    if (calIs("cutter") && !SIM.cut && laneUp(tn) > 1e-6) cutAt(CUT_Z0);   // the melt stays in the hotend; the solid filament lifts off it
     const up = laneUp(tn), d = up - SIM.up; SIM.up = up;
     if (d !== 0){
       const lane = SIM.pieces.find(p => p.lane), rem = SIM.pieces.find(p => !p.lane);
       // a liquid end stretches on a pull; on a push it compresses back (toolchange), or flows out (loading, purging)
-      const anchor = d > 0 || OP === "change";
+      const sgn = segAt(tn), anchor = d > 0 || ((OP === "change" || calIs("unload") || calIs("cutter")) && !(sgn && sgn.flow));
       if (lane) moveChain(lane, d, !rem && anchor);
       if (lane && rem && d < 0){ const gap = lane.z[0] - rem.z[rem.z.length - 1]; if (gap < 0){ moveChain(rem, gap, anchor); } }
     }
@@ -575,7 +584,8 @@ function bufferTrailing(){ return bufDX(SIM.t) <= BUF_TRIG_OF(); }
 function bufferAdvance(){ return bufDX(SIM.t) >= BUF_TRAVEL_OF() - BUF_TRIG_OF(); }
 function draw(dt){
   chipsUI(); document.getElementById("clock").textContent = document.getElementById("clock2").textContent = `t = ${SIM.t.toFixed(2)} s (real time)`;
-  if (OP === "lane"){ drawLane(dt); drawHubMini(dt); return; }
+  if (laneView()){ drawLane(dt); drawHubMini(dt); return; }
+  if (calIs("cutter")) calArmUpdate(dt);
   const a = armAng(SIM.t), mag = document.getElementById("x-mag").checked ? 6 : 1, gearA = -extPos(SIM.t) / HOB_R;
   view.guid += ((present(GEAR_Z) ? 0 : GUID_EMPTY * mag) - view.guid) * Math.min(1, dt * 7);
   ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(imgs.base, 0, 0);
@@ -612,12 +622,12 @@ const AFCV = {long: 150, short: 50, bowdenShipped: 1725, hubClear: 65, toolStn: 
 // For a clear animation the bowden is short: 100 mm from the hub to the TurtleNeck and 100 mm on to the toolhead (the
 // neck's own 70 mm between its fittings in between), or 100 mm from the v1.1 hub/buffer combo to the toolhead, plus the
 // hub from its switch to its outlet and 60 mm from the toolhead's inlet to its top switch. Real builds are longer
-// (the shipped AFC_Hardware.cfg has afc_bowden_length 1725).
+// (the shipped AFC_Turtle_1.cfg has afc_bowden_length 1725).
 const TN_TUBE = 100, TN_BODY = 70, HEAD_TUBE = 100, HEAD_IN = 60;
 function bowdenLen(){ if (!HUBP) return AFCV.bowdenShipped; const lp = lanePath(), out = HUBP[hubKey()].outlet_end - lp.swY;
   return Math.round(out + (bufKind() === "bt" ? 0 : TN_TUBE + TN_BODY) + HEAD_TUBE + HEAD_IN); }
 Object.defineProperty(AFCV, "bowden", {get: bowdenLen});
-const BOWDEN_NOTE = () => `${AFCV.bowden} mm here, shortened so the animation stays readable; the shipped AFC_Hardware.cfg has ${AFCV.bowdenShipped}`;
+const BOWDEN_NOTE = () => `${AFCV.bowden} mm here, shortened so the animation stays readable; the shipped AFC_Turtle_1.cfg has ${AFCV.bowdenShipped}`;
 let OP = "change";
 const hubKey = () => ({bt: "combo", tn: "loadonly", v10: "v10"})[P.buf];
 const OPS = {
@@ -632,7 +642,9 @@ const OPS = {
     steps: () => jamSteps(), init: initPrinting, totalLbl: "Extruder", total: st => `${fmt(st.X1)} commanded from the start of this timeline`},
   lane: {eyebrow: "Hub section · BoxTurtle lane", h1: "Spool load and eject: from the feeder to the hub",
     lede: () => `AFC v1.2.0-5 with its shipped settings, on a BoxTurtle ${LEXT[P.lext]} and the ${({combo: "v1.1 hub/buffer combo", loadonly: "v1.1 load-only hub", v10: "v1.0 hub"})[hubKey()]}. Left: the respooler, cut through the filament path from the feeder down. Right: the lane extruder, cut through the filament line and the gears, with the hub below. Parts in front of the cut are drawn see-through.`,
-    steps: () => laneSteps(), init: () => [], totalLbl: "Lane", total: st => `filament end ${laneTipText(st.t1)}`}};
+    steps: () => laneSteps(), init: () => [], totalLbl: "Lane", total: st => `filament end ${laneTipText(st.t1)}`},
+  cal: {eyebrow: "AFC calibration", h1: "Calibration: how AFC measures its own distances",
+    lede: () => CAL[P.cal].lede(), steps: () => CAL[P.cal].steps(), init: () => CAL[P.cal].init(), get totalLbl(){ return CAL[P.cal].totalLbl; }, total: st => st.val ? st.val() : CAL[P.cal].total(st)}};
 // ---- toolhead load (AFC.py TOOL_LOAD / load_sequence) ----
 const loadTarget = () => BODIES[P.body].buffer ? GEAR_Z + 2 : BALLS[0].z;      // where the bowden move stops the end
 const RAM_GAP = 8;                                                                  // estimate: end above the gears after the fixed part
@@ -668,7 +680,7 @@ function loadSteps(){
   st.push({t: "Purge (AFC_POOP)", h: "Purge location", n: () => `Fault detection stays off. The head travels to the purge location (about 1.5 s, estimated), then extrudes purge_length, ${AFCV.poop} mm, at purge_spd, ${AFCV.poopSpd} mm/s, raising the nozzle as the blob grows, then waits 2 s with the part fan on. Everything below the new end, the old piece first, comes out here.`,
     segs: [pause(1.5), mv(AFCV.poop, AFCV.poopSpd, {anim: 5000}), pause(2)]});
   st.push({t: "Wipe, kick, wipe", h: "Brush", n: () => "Shipped AFC.cfg order: the purge, a wipe on the brush, the kick, a wipe again (about 6 s, estimated). AFC then re-enables the buffer and its fault detection, and the toolchange restores the print position.", segs: [pause(6, {anim: 1500})]});
-  st.push({t: "Printing resumes: the buffer takes over", h: "On the part", n: () => `With the buffer enabled, its switch state sets the lane's speed against the extruder's. ${bufStart() <= BB().trig || bufKind() === "bt" ? "The buffer is closed on its trailing switch, so the lane runs at multiplier_high (1.1×, the code default) and feeds a little more than the extruder takes: the buffer opens toward the middle, and at the advance switch AFC drops it to multiplier_low (0.9×)." : "The lane runs at the multiplier set by the last switch the buffer touched, and the buffer drifts between its switches."} Shown: ${PRINT_V} mm/s of filament for 12 s, sped up.`,
+  st.push({t: "Printing resumes: the buffer takes over", h: "On the part", n: () => `With the buffer enabled, its switches set the lane's speed against the extruder's. ${bufStart() <= BB().trig || bufKind() === "bt" ? "The buffer is closed on its trailing switch, so the lane runs at multiplier_high (1.1×, the code default) and feeds a little more than the extruder takes: the buffer opens toward the middle, and at the advance switch AFC drops it to multiplier_low (0.9×). AFC DEV (PR #929, after v1.2.0-5) reads the pressed switch when it enables the buffer. v1.2.0-5 took the direction from the last switch event instead, even with the buffer sitting on a switch: if that event was the advance switch, the lane ran at 0.9× (× 2/5 with fault detection on) against a closed buffer, and since the trailing switch was already pressed, no new event came to correct it." : "Neither switch is pressed, so the lane keeps the multiplier of the last switch the buffer touched, and the buffer drifts until it reaches a switch, which sets it again."} Shown: ${PRINT_V} mm/s of filament for 12 s, sped up.`,
     segs: [mv(PRINT_V * 12, PRINT_V, {L: PRINT_V * 12 * 1.1, dur: 12, anim: 4000})]});
   return st;
 }
@@ -761,7 +773,7 @@ function lanePath(){ // arc-length table along the selected lane's path, in hub 
 }
 // lane s: mm of filament from the feeder mouth; the end starts just above it
 const LANE_S0 = -15;
-const laneTip = t => LANE_S0 + along(t, "F0", "F1");
+const laneTip = t => (calIs("hub") ? calHubStart() : LANE_S0) + along(t, "F0", "F1");
 function laneTipText(t){ return laneEndText(laneTip(t)); }
 const handMv = (E, v, o) => Object.assign({k: "e", E, X: 0, L: 0, v, hand: true}, o || {});
 function laneSteps(){
@@ -779,6 +791,127 @@ function laneSteps(){
   st.push({t: "Pull the spool end out", h: `Lane ${P.lane}`, n: () => "The end is still in the prep rollers; pull it out by hand. Prep releases and the lane reads empty.", segs: [handMv(-(e.load_s - AFCV.extClear - LANE_S0), 60), pause(0.5)]});
   return st;
 }
+// ---- calibration (AFC DEV after v1.2.0-5: AFC_functions.py CALIBRATE_AFC, AFC_TOOL_STN_CALIBRATION,
+// AFC_TOOL_STN_UNLOAD_CALIBRATION, AFC_CUTTER_CALIBRATION; AFC_BoxTurtle.py calibrate_lane, calibrate_bowden) ----
+const calIs = k => OP === "cal" && P.cal === k;
+const laneView = () => OP === "lane" || calIs("hub");
+const CAL_DEV = "AFC DEV (checked 2026-11-27; newer than v1.2.0-5 and not in a release yet)";
+// AFC DEV's AFC_TOOL_STN_CALIBRATION loads with load_to_gears, which stops at tool_start; a full load steps on to tool_end
+// first. Set true once AFC counts the calibration from tool_end as well, and the narration and moves follow.
+const STN_CAL_FROM_TOOL_END = false;
+const PRESS_GAP = 1.5;   // estimate: seconds between two presses of a prompt button
+const press = (n, v, o) => [mv(n, v, o), pause(PRESS_GAP)];
+// how a person finds a point with the prompt's buttons: coarse presses until it happens, back one coarse press, then fine
+// presses until it happens again. target: mm at which it happens.
+function search(target, coarse = 5, fine = 1){ const n5 = Math.max(1, Math.ceil(target / coarse - 1e-9)), base = (n5 - 1) * coarse, n1 = Math.max(1, Math.ceil((target - base) / fine - 1e-9));
+  return {n5, n1, first: n5 * coarse, total: base + n1 * fine}; }
+const word = n => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || String(n);
+const mm = v => `${(+v).toFixed(Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1)} mm`;
+const tipRel = z => z >= TIP_Z ? `${mm(z - TIP_Z)} above the nozzle tip` : `${mm(TIP_Z - z)} below the nozzle tip`;
+// ---- dist_hub (calibrate_lane, homing_enabled) ----
+function calHubGeo(){ const e = LE(), sw = hubToLaneS(lanePath().sw), dh = sw - AFCV.hubClear - e.load_s, tpl = AFCV.distHub[P.lane - 1], room = sw - e.load_s;
+  return {e, sw, dh, tpl, room, start: e.load_s + Math.min(tpl, room - 5), past: tpl >= room}; }
+const calHubStart = () => calHubGeo().start;
+function calHubSteps(){
+  const g = calHubGeo(), back = g.start - g.e.load_s, fwd = g.sw - g.e.load_s, st = [];
+  st.push({t: "Start: the lane loaded, the hub clear", h: `Lane ${P.lane}`, n: () => `AFC_CALIBRATION, the unit, Calibrate Lanes, lane ${P.lane}: that button runs CALIBRATE_AFC LANE=lane${P.lane}. It needs the toolhead unloaded, the hub switch clear, and the lane's load and prep sensors triggered. The lane sits where its current dist_hub left it: ${g.past ? `the template's ${g.tpl} mm past the load sensor would reach the hub switch here, and with the switch triggered AFC refuses ("Hub is not clear"), so the page starts it 5 mm short of the switch` : `the shipped AFC_Turtle_1.cfg has dist_hub ${g.tpl} for lane ${P.lane}, which parks the end ${mm(g.room - g.tpl)} short of the hub switch with this hub and its ${hubTube()} mm tube`}.`, segs: [pause(0, {anim: 900})]});
+  st.push({t: "Back to the load sensor", h: `Lane ${P.lane}`, n: () => `A homing move backwards, up to dist_hub + 100 mm, at the short speed (50 mm/s in the shipped AFC.cfg; calibration moves use short_moves_speed), with the respooler rewinding. It stops when the load sensor opens, ${mm(back)} back. That point is the zero for the measurement.`, segs: [laneMv(-back, AFCV.short, {ev: true})]});
+  st.push({t: "Forward to the hub switch: the measurement", h: `Lane ${P.lane}`, n: () => `A homing move forward to the hub switch, up to dist_hub + 100 mm, at 50 mm/s, no spool assist. AFC takes the distance the lane moved until the switch closed: ${mm(fwd)} from the load sensor, through the ${hubTube()} mm tube and the hub's lane ${P.lane} channel.`, segs: [laneMv(fwd, AFCV.short, {ev: true})]});
+  st.push({t: "Clear the hub; dist_hub saved", h: `Lane ${P.lane}`, n: () => `Back hub_clear_move_dis, 65 mm, at 50 mm/s, so the hub is empty again. dist_hub = ${mm(fwd)} − 65 = ${g.dh.toFixed(1)} mm. AFC writes it into [AFC_stepper lane${P.lane}] (AFC_Turtle_1.cfg) and prints "lane${P.lane} dist_hub: New: ${g.dh.toFixed(1)} Old: ${g.tpl}". Every later spool load parks the lane there (Spool load and eject tab). "All lanes" runs this lane after lane and skips lanes that are not loaded. With homing_enabled: False (the default is True) the same distance is found in steps: back 10 mm (short_move_dis) at a time until the load sensor opens and forward 5 mm (TOLERANCE) at a time until it closes; then 75 mm (the hub's move_dis) at a time to the hub switch, back off in 10 mm steps and forward in 5 mm steps, checked twice. That result is good to the 5 mm tolerance. This routine is the same in v1.2.0-5.`,
+    segs: [laneMv(-AFCV.hubClear, AFCV.short)], val: () => `dist_hub ${g.dh.toFixed(1)} mm (was ${g.tpl})`});
+  return st;
+}
+// ---- afc_bowden_length (calibrate_bowden, homing_enabled) ----
+function calBowdenGeo(){ const ram = BODIES[P.body].buffer, need = BB().travel - BB().trig - bufStart(), free = ram ? AFCV.bowden - 20 + RAM_GAP : AFCV.bowden;
+  return {ram, need, free, meas: free + (ram ? need : 0)}; }
+function calBowdenSteps(){
+  const g = calBowdenGeo(), st = [];
+  st.push({t: "Start: toolhead empty, lane parked", h: "Where the head is", n: () => `CALIBRATE_AFC BOWDEN=lane${P.lane}: AFC_CALIBRATION, the unit, Calibrate afc_bowden_length, then a lane. It starts as the Toolhead load tab does: no lane in the toolhead (required), the hub empty, the lane parked 65 mm short of the hub switch, and the previous cut-off piece in the hotend, which this calibration never reaches. It needs a sensor at the toolhead: ${g.ram ? "here the buffer stands in (tool_start: buffer). With only a tool_end switch and a buffer, AFC also uses the buffer, for this run only. AFC DEV first checks that the buffer is not already on its advance switch, and refuses if it is." : "tool_start here. With only a tool_end switch, AFC uses the buffer instead, for this run only."}`, segs: [pause(0, {anim: 900})]});
+  st.push({t: "Lane to the hub switch", h: "Where the head is", n: () => "A homing move of the lane to the hub switch, up to dist_hub + 200 mm, at 50 mm/s (short_moves_speed, which every calibration move uses). The measurement starts where the switch closes.", segs: [laneMv(AFCV.hubClear, AFCV.short, {ev: true})], val: () => "starts at the hub switch"});
+  if (!g.ram) st.push({t: "On to the top switch: the measurement", h: "Where the head is", n: () => `One homing move of the lane to tool_start, up to afc_bowden_length + 500 mm, at 50 mm/s with no spool assist (a toolchange runs this stretch at 150 mm/s). It stops when the top switch closes: ${mm(g.meas)} from the hub switch (${BOWDEN_NOTE()}). The extruder does not turn.`, segs: [laneMv(g.free, AFCV.short, {ev: true})], val: () => `measured ${mm(g.meas)}`});
+  else st.push({t: "On to the buffer's advance switch: the measurement", h: "Where the head is", n: () => `One homing move toward the buffer's advance switch, up to afc_bowden_length + 500 mm, at 50 mm/s with no spool assist. The end reaches the extruder gears, which are not turning, after ${mm(g.free)} (the last ${RAM_GAP} mm to the gears is an estimate); the lane keeps pushing and rams the buffer open by ${g.need.toFixed(1)} mm until the advance switch closes. AFC counts all of it: ${mm(g.meas)} from the hub switch.`, segs: [laneMv(g.free, AFCV.short), laneHeld(g.need, AFCV.short, {ev: true})], val: () => `measured ${mm(g.meas)}`});
+  st.push({t: "Back to the hub", h: "Where the head is", n: () => `A homing move back until the hub switch opens, up to the distance just measured, at the long speed, 150 mm/s, with the respooler rewinding${g.meas > 200 ? " (spool assist is on for moves over 200 mm)" : " (spool assist stays off: the move is under 200 mm)"}.${g.ram ? " The buffer closes first, then the end runs back." : ""}`, segs: g.ram ? [laneHeld(-g.need, AFCV.long), laneMv(-g.free, AFCV.long, {ev: true})] : [laneMv(-g.meas, AFCV.long, {ev: true})], val: () => `measured ${mm(g.meas)}`});
+  st.push({t: "Clear the hub; afc_bowden_length saved", h: "Where the head is", n: () => `Back hub_clear_move_dis, 65 mm, at 50 mm/s. AFC saves the ${mm(g.meas)} as both afc_bowden_length and afc_unload_bowden_length, in the hub's section ([AFC_hub ...]). A toolchange then ${g.ram ? "runs afc_bowden_length − 20 mm as a fixed move and homes the rest on the buffer" : "homes up to afc_bowden_length + 50 mm to the top switch"}, and an unload homes back up to afc_unload_bowden_length.${g.ram ? ` The value includes the ${g.need.toFixed(1)} mm the buffer was rammed open; the Toolhead load tab keeps the hub-to-toolhead length, ${AFCV.bowden} mm, for this.` : ""} With homing_enabled: False, AFC moves 25 mm (DISTANCE) at a time until the sensor triggers${g.ram ? "" : ", backs off 10 mm at a time and creeps forward 5 mm (TOLERANCE) at a time"}, and saves the total less ${g.ram ? "two short_move_dis (20 mm)" : "one short_move_dis (10 mm)"}. AFC DEV adds the advance-switch check and refuses a negative length; the rest is as in v1.2.0-5.`,
+    segs: [laneMv(-AFCV.hubClear, AFCV.short)], val: () => `afc_bowden_length ${mm(g.meas)}`});
+  return st;
+}
+// ---- tool_stn (AFC_TOOL_STN_CALIBRATION) ----
+function stnGeo(){ const dual = P.body === "dual", ram = BODIES[P.body].buffer, nStep = Math.ceil((BALLS[0].z - BALLS[1].z) / 10), fromEnd = STN_CAL_FROM_TOOL_END && dual;
+  const endZ = fromEnd ? BALLS[0].z - nStep * 10 : loadTarget(), rem = changeEndRemnant().filter(p => p.z.length > 1);
+  const top = rem.length ? Math.max(...rem.map(p => p.z[p.z.length - 1])) : null, bot = rem.length ? Math.min(...rem.map(p => p.z[0])) : null;
+  const contact = top == null ? null : endZ - top, D = (top == null ? endZ - TIP_Z : contact + Math.max(0, bot - TIP_Z)) + DS;
+  return {dual, ram, nStep, fromEnd, endZ, contact, D, s: search(D)}; }
+function calStnSteps(){
+  const g = stnGeo(), L = loadSteps(), st = [], over = g.dual && !g.fromEnd ? g.nStep * 10 : 0;
+  st.push({t: "Start: toolhead empty", h: "Where the head is", n: () => "AFC_TOOLHEAD_CALIBRATION (also the Toolhead Calibration button in AFC_CALIBRATION): pick the extruder and a loaded lane; one lane per toolhead is enough. The tool_stn button appears only while the toolhead is unloaded, and the command refuses during a print or with a lane in the toolhead. It starts as the Toolhead load tab does: the hub empty, the lane parked, the previous cut-off piece in the hotend.", segs: [pause(0, {anim: 900})], val: () => "not counting yet"});
+  st.push(Object.assign({}, L[1], {n: () => "AFC runs TOOL_LOAD with load_to_gears, which starts as a full load does. " + L[1].n(), val: () => "not counting yet"}));
+  st.push(Object.assign({}, L[2], {val: () => "not counting yet"}));
+  if (g.fromEnd) st.push(Object.assign({}, L[3], {val: () => "not counting yet"}));
+  st.push({t: g.ram ? "Stop at the gears; tool_stn set to 0" : g.fromEnd ? "Stop at tool_end; tool_stn set to 0" : "Stop at the top switch; tool_stn set to 0", h: "Where the head is", n: () => `load_to_gears ends the load here: AFC syncs the lane to the extruder, marks the lane loaded and enables the buffer with fault detection off. No ${g.dual && !g.fromEnd ? "tool_end steps, no " : ""}tool_stn move, no purge. The calibration sets tool_stn to 0 for the session (the old value is kept for Cancel) and counts from here: ${g.ram ? "the end at the extruder gears, the buffer rammed open" : g.fromEnd ? "where the tool_end steps stopped" : "the end at the top switch"}, ${tipRel(g.endZ)}.${over ? ` A full load on this body would first step on ${g.nStep} × 10 mm until tool_end closes; see the last step.` : ""}`, segs: [pause(0.5)], val: () => "tool_stn 0 (counting from here)"});
+  st.push({t: "Forward 5 mm until plastic shows", h: "Where the head is", n: () => `Each Forward 5mm press runs the command again with MOVE=5: the extruder, with the lane synced, moves 5 mm at tool_load_speed (25 mm/s). ${g.contact != null ? `After ${mm(g.contact)} the new end meets the cut-off piece and pushes it down; ` : ""}the first plastic leaves the nozzle at ${mm(g.D)}, on press ${g.s.n5} (${g.s.first} mm). The page waits ${PRESS_GAP} s between presses (an estimate) and the heat model keeps running.`,
+    segs: Array.from({length: g.s.n5}, () => press(5, AFCV.toolLoad)).flat(), val: () => `${g.s.first} mm so far`});
+  st.push({t: "Back 5 mm, then 1 mm at a time", h: "Where the head is", n: () => `Back 5mm, then Forward 1mm until plastic shows again: ${word(g.s.n1)} press${g.s.n1 > 1 ? "es" : ""}, ${mm(g.s.total)} in all. The prompt asks for the filament to "just reach the nozzle without extruding"; the first plastic at the tip is the closest a person can see. Each command moves at most ±25 mm, the total stays between 0 and 200 mm.`,
+    segs: press(-5, AFCV.toolLoad).concat(Array.from({length: g.s.n1}, () => press(1, AFCV.toolLoad)).flat()), val: () => `${mm(g.s.total)}`});
+  st.push({t: "Save (or test first)", h: "Where the head is", n: () => `Save writes tool_stn: ${g.s.total} into [AFC_extruder extruder] (AFC_Hardware.cfg) and ends the session; it refuses 0. Unload & Reload checks the value first: a TOOL_UNLOAD with the cut, then a full TOOL_LOAD with the trial value. Cancel puts the old tool_stn back. AFC's shipped default is ${AFCV.toolStn} mm, which the Toolhead load tab uses. ${over ? `On this dual-switch body a full TOOL_LOAD steps from tool_start 10 mm at a time until tool_end closes (${g.nStep} steps, ${over} mm; Toolhead load tab) and runs tool_stn only after that. AFC DEV counts this calibration from tool_start, so the saved ${g.s.total} mm would push ${over} mm too far on every load: ${over} mm more plastic out of the nozzle before the purge. Save ${g.s.total - over} mm instead (the steps taken off). Unload & Reload shows the difference as a bigger blob.` : g.ram ? "A full load with the buffer as its sensor counts tool_stn from the same place, at the gears, so the value carries over; it then releases the buffer." : "A full load on this single-switch body counts tool_stn from the top switch too, so the value carries over."}`,
+    segs: [pause(2, {anim: 1200})], val: () => `tool_stn ${over ? `${g.s.total} mm saved; ${g.s.total - over} mm is right for this body` : `${g.s.total} mm`}`});
+  return st;
+}
+// ---- tool_stn_unload (AFC_TOOL_STN_UNLOAD_CALIBRATION) ----
+function calUnloadSteps(){
+  const cf = cutFacts(), ok = cf.exit !== null, ram = BODIES[P.body].buffer, R = P.ret, Q = P.push, C = changeSteps(), endZ = BLADE_Z + 1, st = [];
+  const target = (ram ? GEAR_Z : BALLS[0].z) - endZ + 0.01, s = search(target), back = endZ + s.total - AFCV.toolStn;
+  st.push({t: "Start: loaded to the nozzle", h: "At the nozzle", n: () => "AFC_TOOLHEAD_CALIBRATION, then tool_stn_unload (AFC_TOOL_STN_UNLOAD_CALIBRATION). It needs tool_cut: True. If the lane is not in the toolhead AFC loads it first, with a full toolchange; here it is loaded to the nozzle and hot. Cut & Begin starts it: AFC waits for the hotend temperature and runs tool_cut_cmd, AFC_CUT.", segs: [pause(0, {anim: 900})], val: () => "nothing yet"});
+  st.push({t: "AFC_CUT: travel and cut retract", h: "Cutter park point", n: () => `AFC_CUT travels to the cutter park point (about 1.5 s, estimated) and pulls retract_length, ${R} mm at 25 mm/s. Unlike a toolchange, nothing comes before it: no slicer retract and no 2 mm quick pull.`, segs: [pause(1.5)].concat(R > 0 ? [mv(-R, 25)] : []), val: () => "nothing yet"});
+  st.push(Object.assign({}, C[4], {val: () => "nothing yet"}));
+  if (!ok){ st.push({t: "The cut fails: stop here", h: "Cutter", n: () => "The blade does not get through the filament at this cut_move_dist, so there is no cut end to measure from: the retract would pull the whole filament, hot end included. Set cut_move_dist so the cut succeeds (Toolhead unload tab) before running this calibration.", segs: [pause(1)]}); return st; }
+  st.push({t: "Pushback and back", h: "Cutter", n: () => Q > 0 ? `pushback_length: ${Q} mm down at 25 mm/s, pushing the cut-off piece back toward the nozzle, a 20 ms dwell, and ${Q} mm back up. The lane's cut end is now ${mm(endZ - BLADE_Z)} above the blade, ${tipRel(endZ)}.` : "pushback_length is 0: no pushback.", segs: Q > 0 ? [mv(Q, 25), pause(0.02), mv(-Q, 25)] : [pause(0.1)], val: () => "0 mm: counting from here"});
+  st.push({t: ram ? "Retract 5 mm until the end leaves the gears" : "Retract 5 mm until tool_start clears", h: "Cutter park point", n: () => `Each Retract 5mm press pulls the extruder, with the lane synced, 5 mm at tool_unload_speed (25 mm/s). ${ram ? `This body has no toolhead sensor: the prompt says the sensor is "unavailable; judge when filament clears the extruder gears". The end leaves the gears after ${mm(GEAR_Z - endZ)} (the guidler swings in), on press ${s.n5}.` : `The prompt shows tool_start's state.${P.body === "dual" ? ` tool_end opens after ${mm(BALLS[1].z - endZ)} and the end leaves the gears after ${mm(GEAR_Z - endZ)};` : ` The end leaves the gears after ${mm(GEAR_Z - endZ)};`} tool_start opens after ${mm(BALLS[0].z - endZ)}, on press ${s.n5}.`}`,
+    segs: Array.from({length: s.n5}, () => press(-5, AFCV.toolLoad)).flat(), val: () => `${s.first} mm`});
+  st.push({t: "Undo 5 mm, then 1 mm at a time", h: "Cutter park point", n: () => `Undo 5mm, then Retract 1mm until it ${ram ? "is out of the gears" : "clears"} again: ${word(s.n1)} press${s.n1 > 1 ? "es" : ""}, ${mm(s.total)} in all. Undo can only give back what this calibration retracted, and the total is limited to 200 mm.`,
+    segs: press(5, AFCV.toolLoad).concat(Array.from({length: s.n1}, () => press(-1, AFCV.toolLoad)).flat()), val: () => `${mm(s.total)}`});
+  st.push({t: "Restore & Save", h: "Cutter park point", n: () => `AFC refuses while tool_start or tool_end is still triggered, or with nothing retracted. Then it moves the filament forward by tool_stn (${AFCV.toolStn} mm, the shipped default) at tool_load_speed, not by the ${mm(s.total)} retracted, and saves tool_stn_unload: ${s.total} in [AFC_extruder extruder]. The end goes to ${tipRel(back)}, pushing the cut-off piece ahead of it, and what passes the tip comes out of the nozzle. (The prompt says the measured movement was restored.) A toolchange unload now pulls ${mm(s.total)} instead of the shipped 100 mm (Toolhead unload tab)${ram ? "; on a body without a sensor that one move is the whole toolhead unload, so the end stops just above the gears" : ""}. AFC suggests a normal unload to check it.`,
+    segs: [mv(AFCV.toolStn, AFCV.toolLoad, {flow: true})], val: () => `tool_stn_unload ${mm(s.total)}`});
+  return st;
+}
+// ---- retract_length (AFC_CUTTER_CALIBRATION) ----
+// The blade can close once the filament's end is above it. Where the end is depends on how the hot end of the filament comes
+// out of the melt zone, which the heat model does not settle (it stretches liquid plastic without limit). Here the melt
+// (above the liquid threshold) stays in the hotend and the solid filament lifts off it: an assumption, stated in the
+// narration. Clearance above the blade: estimate.
+const BLADE_CLR = 0.25;
+let CUT_Z0 = 0;
+function cutterGeo(){ const p = initPrinting()[0]; let i = 0; while (i < p.z.length && p.T[i] >= TL) i++;
+  const z0 = p.z[Math.min(i, p.z.length - 1)], D = BLADE_Z + BLADE_CLR - z0; return {z0, D, s: search(D)}; }
+const cutterClear = t => CUT_Z0 + laneUp(t) >= BLADE_Z + BLADE_CLR;
+function calArmUpdate(dt){ const sg = segAt(SIM.t), st = sg ? STEPS[sg.step] : null, cf = cutFacts();
+  const full = armFromPush(P.cmd), blocked = cf.enter == null ? full : armFromPush(cf.enter);
+  const target = !(st && st.press) ? 0 : cutterClear(SIM.t) ? full : blocked;
+  view.calArm = (view.calArm || 0) + (target - (view.calArm || 0)) * Math.min(1, (dt || 0.016) * 8); }
+const SWEEP = {PLA: "0.5–2", PETG: "4.5–5.5", ABS: "6.5–7", ASA: "6–6.5"};
+function calCutterSteps(){
+  const g = cutterGeo(), s = g.s, ret = Math.max(0, s.total - P.margin), st = []; CUT_Z0 = g.z0;
+  st.push({t: "Start: loaded, hot, a hand on the cutter", h: "At the nozzle", n: () => `AFC_TOOLHEAD_CALIBRATION, then Cutter Retract (AFC_CUTTER_CALIBRATION, MARGIN=${P.margin}). The lane is loaded to the nozzle (AFC loads it first if not) and AFC waits for the hotend temperature: the filament has to stay hot enough to move. Hold the cutter arm in with light pressure by hand: the blade stops on the filament. In the heat model the plastic is liquid up to ${tipRel(g.z0)}. The page assumes that this melt stays in the hotend when the filament is pulled and the solid filament lifts off it; the other tabs stretch liquid plastic instead, and neither is measured, so the distances here are estimates.`, segs: [pause(0.5, {anim: 1500})], press: true, val: () => "nothing yet"});
+  st.push({t: "Retract 5 mm until the arm goes all the way", h: "At the nozzle", n: () => `Each Retract 5mm press pulls the extruder, with the lane synced, 5 mm at tool_unload_speed (25 mm/s). The solid filament lifts off the melt, which stays in the hotend. Once its end is above the blade, at ${mm(g.D)}, the arm moves fully inward under your hand: press ${s.n5}, ${s.first} mm.`,
+    segs: Array.from({length: s.n5}, () => press(-5, AFCV.toolLoad)).flat(), press: true, val: () => `${s.first} mm`});
+  st.push({t: "Undo 5 mm, then 1 mm at a time", h: "At the nozzle", n: () => `Undo 5mm (the blade is pushed back), then Retract 1mm until the arm goes all the way again: ${word(s.n1)} press${s.n1 > 1 ? "es" : ""}, ${mm(s.total)} in all. Undo only gives back what this calibration pulled; the total is limited to 200 mm.`,
+    segs: press(5, AFCV.toolLoad).concat(Array.from({length: s.n1}, () => press(-1, AFCV.toolLoad)).flat()), press: true, val: () => `${mm(s.total)}`});
+  st.push({t: "Cutter Moves Fully: margin off, saved", h: "At the nozzle", n: () => ret > 0 ? `AFC moves the filament back down the ${mm(s.total)} it pulled (at tool_unload_speed), then saves retract_length = ${mm(s.total)} − MARGIN ${P.margin} mm = ${mm(ret)}: SET_GCODE_VARIABLE for now, and variable_retract_length in [gcode_macro _AFC_CUT_TIP_VARS] (AFC_Macro_Vars.cfg), or in _AFC_CUT_TIP_VARS_extruder when that macro exists.` : `${mm(s.total)} − MARGIN ${P.margin} mm is not above 0, so AFC refuses to save: "Retract filament past the safety margin before saving."`,
+    segs: [mv(s.total, AFCV.toolLoad)], val: () => ret > 0 ? `retract_length ${mm(ret)}` : "not saved"});
+  st.push({t: "What that retract does at a toolchange", h: "At the nozzle", n: () => `With retract_length ${mm(ret)}, the cut retract leaves the solid end about ${P.margin} mm below the blade (a little less after the slicer retract and AFC's 2 mm quick pull, which come first at a toolchange), so the cut-off piece is about that much solid filament plus the plastic in the hotend: little waste. The cut retract is also the move this page is about. Its heat model keeps softened plastic below the heat-break top only up to ${SWEEP[P.mat]} mm of retract_length for ${P.mat} (README, "Result for this toolhead"). Try ${mm(ret)} on the Toolhead unload tab and watch the Softened readout. Both are estimates; a measurement on the printer settles it.`,
+    segs: [pause(2, {anim: 1200})], val: () => ret > 0 ? `retract_length ${mm(ret)}` : "not saved"});
+  return st;
+}
+const CAL = {
+  hub: {lede: () => `${CAL_DEV}: CALIBRATE_AFC LANE= (AFC_BoxTurtle.py calibrate_lane) with the shipped settings and homing on (homing_enabled, the default), on a BoxTurtle ${LEXT[P.lext]} and the ${({combo: "v1.1 hub/buffer combo", loadonly: "v1.1 load-only hub", v10: "v1.0 hub"})[hubKey()]}. It measures dist_hub, how far a spool load moves the filament from the load sensor: to 65 mm short of the hub switch.`,
+    steps: calHubSteps, init: () => [], totalLbl: "Lane", total: st => `filament end ${laneTipText(st.t1)}`},
+  bowden: {lede: () => `${CAL_DEV}: CALIBRATE_AFC BOWDEN= (AFC_BoxTurtle.py calibrate_bowden) with the shipped settings and homing on, on a Stealthburner with ${BODIES[P.body].lede} and the ${BB().name}. It measures afc_bowden_length, the lane's travel from the hub switch to the toolhead sensor.`,
+    steps: calBowdenSteps, init: initLoad, totalLbl: "Measured", total: () => "not counting yet"},
+  stn: {lede: () => `${CAL_DEV}: AFC_TOOL_STN_CALIBRATION, a guided prompt (added in AFC PR #846), on a Stealthburner with ${BODIES[P.body].lede} and a ${HD().label}. It finds tool_stn, the move from the toolhead sensor (or from the gears, with the buffer as sensor) to the nozzle, by hand, one button press at a time.`,
+    steps: calStnSteps, init: initLoad, totalLbl: "tool_stn", total: () => "not counting yet"},
+  unload: {lede: () => `${CAL_DEV}: AFC_TOOL_STN_UNLOAD_CALIBRATION, a guided prompt (AFC PR #846), on a Stealthburner with ${BODIES[P.body].lede} and a ${HD().label}. It finds tool_stn_unload, the toolhead unload after the cut: how far the cut end has to be pulled to clear the toolhead sensor or the extruder gears.`,
+    steps: calUnloadSteps, init: initPrinting, totalLbl: "Retracted after the cut", total: () => "nothing yet"},
+  cutter: {lede: () => `${CAL_DEV}: AFC_CUTTER_CALIBRATION, a guided prompt (AFC PR #846), on a Stealthburner with ${BODIES[P.body].lede}, a ${HD().label} and the ${P.blade === "olfa" ? "Olfa KB4-F" : "LDO full-length"} blade. It finds retract_length, the cut retract: how far to pull before the cut so that the blade cuts just above the filament's end.`,
+    steps: calCutterSteps, init: initPrinting, totalLbl: "Retracted", total: () => "nothing yet"}};
 async function loadHub(){ if (!HUBP) HUBP = await (await fetch(av("assets/hub_paths.json"))).json();
   const nw = {}; for (const view of ["top", "side"]){ const dir = `assets/hub_${hubKey()}_${view}/`, j = await (await fetch(av(dir + "sprites.json"))).json(), o = {j, base: await ld(dir + "base.webp")};
     for (const k of ["slide", "over", "overslide", "bear", "hwfix", "hwslide", "levT", "levA", "btnT", "btnA"]) if (j[k]) o[k] = await ld(dir + "sprite_" + k + ".png");
@@ -839,8 +972,8 @@ function laneEndText(tip){ const e = LE(); if (tip < 0) return "not in the lane 
 const cvh = document.getElementById("cvh"), hctx = cvh.getContext("2d"), cvs = document.getElementById("cvs"), sctx = cvs.getContext("2d");
 // where the lane's filament end is along its hub path (arc length, mm), per operation
 function hubTipS(t){ const lp = lanePath();
-  if (OP === "lane") return laneToHubS(laneTip(t));
-  if (OP === "load") return lp.sw - AFCV.hubClear + lanePos(t);
+  if (laneView()) return laneToHubS(laneTip(t));
+  if (fromUnload()) return lp.sw - AFCV.hubClear + lanePos(t);
   if (OP === "change"){ const Lend = SEGS.length ? SEGS[SEGS.length - 1].L1 : 0; return lp.sw - AFCV.hubClear + (lanePos(t) - Lend); }
   return 1e9; }
 function hubTipText(tip){ const lp = lanePath(), d = tip - lp.sw; if (tip > 1e8) return "through the hub"; return Math.abs(d) < 0.5 ? "at the hub switch" : `${Math.abs(d) > 500 ? "far" : Math.abs(d).toFixed(0) + " mm"} ${d < 0 ? "short of" : "past"} the hub switch`; }
@@ -913,7 +1046,7 @@ function drawHubMini(dt){ if (!HUBA.top || !HUBP || !HUBA.side) return; const ti
   mctx.font = "500 22px IBM Plex Mono, monospace"; mctx.fillStyle = "#1c1e22"; const lifted = (view.bearM || 0) > 0.5 * S.j.bear.lift;
   mctx.fillText(`Hub sensor (side, ×${mag}):`, dx, dy + dh + 24); mctx.fillText(lifted ? "bearing lifted, switch pressed" : "bearing down, switch open", dx, dy + dh + 48); mctx.restore(); }
 function chipsUI(){
-  const lane = OP === "lane", b = BODIES[P.body];
+  const lane = laneView(), b = BODIES[P.body];
   document.getElementById("c-start").hidden = lane || !b.balls.includes(0); document.getElementById("c-end").hidden = lane || !b.balls.includes(1);
   ["c-prep", "c-load", "c-hub"].forEach(id => document.getElementById(id).hidden = !lane);
   document.getElementById("c-trl").classList.toggle("on", bufferTrailing()); document.getElementById("c-adv").classList.toggle("on", bufferAdvance());
@@ -923,16 +1056,16 @@ function chipsUI(){
   if (OP === "jam") document.getElementById("r-c").textContent = P.sens === 0 ? "off (filament_error_sensitivity 0)" : cnt == null ? `armed: pauses after ${sensDist()} mm with a switch held` : `${Math.min(cnt, sensDist()).toFixed(1)} of ${sensDist()} mm`;
 }
 function opUI(){
-  const o = OPS[OP], lane = OP === "lane";
+  const o = OPS[OP], lane = laneView();
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.op === OP ? "true" : "false"));
   document.getElementById("h1").textContent = o.h1; document.getElementById("lede").textContent = o.lede();
   document.getElementById("fig-th").hidden = lane; document.getElementById("fig-hub").hidden = true; document.getElementById("fig-buf").hidden = lane; document.getElementById("fig-hubm").hidden = false; document.getElementById("fig-spool").hidden = !lane; document.getElementById("fig-ext").hidden = !lane;
   document.getElementById("metrics").hidden = lane; document.getElementById("r-tl").textContent = o.totalLbl;
-  document.querySelectorAll(".tune .row[data-ops]").forEach(r => r.hidden = !r.dataset.ops.split(" ").includes(OP));
+  document.querySelectorAll(".tune .row[data-ops]").forEach(r => r.hidden = !r.dataset.ops.split(" ").includes(OP) || (OP === "cal" && r.dataset.cal != null && !r.dataset.cal.split(" ").includes(P.cal)));
   document.querySelector('label[for="x-mag"]').hidden = lane;
 }
-async function setOp(op){ if (!OPS[op]) op = "change"; OP = op; try { history.replaceState(null, "", "#" + op); } catch (e) {}
-  opUI(); rerun(); }
+function setHash(){ try { history.replaceState(null, "", "#" + (OP === "cal" ? "cal-" + P.cal : OP)); } catch (e) {} }
+async function setOp(op){ if (!OPS[op]) op = "change"; OP = op; setHash(); opUI(); rerun(); }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setOp(b.dataset.op)));
 // ---- playback ----
 let idx = 0, phase = "anim", t0 = 0, playing = true, last = 0;
@@ -986,7 +1119,7 @@ document.getElementById("b-next").onclick = () => go(idx + 1);
 document.getElementById("b-prev").onclick = () => go(idx - 1);
 document.addEventListener("keydown", e => { if (e.target.closest && e.target.closest("select,input")) return;
   if (e.key === "ArrowRight") go(idx + 1); else if (e.key === "ArrowLeft") go(idx - 1); else if (e.key === " "){ e.preventDefault(); document.getElementById("b-play").click(); } });
-function syncOut(){ document.getElementById("o-slr").textContent = P.slr + " mm"; document.getElementById("o-ret").textContent = P.ret + " mm"; document.getElementById("o-push").textContent = P.push + " mm"; document.getElementById("o-cmd").textContent = P.cmd + " mm"; document.getElementById("o-tau").textContent = P.tau + " s"; document.getElementById("o-see").textContent = P.see + "% opaque"; document.getElementById("o-sens").textContent = P.sens === 0 ? "0 (off)" : `${P.sens}: ${sensDist()} mm`;  const m = MATS[P.mat]; document.getElementById("o-mat").textContent = `${m.tp} °C`;
+function syncOut(){ document.getElementById("o-slr").textContent = P.slr + " mm"; document.getElementById("o-ret").textContent = P.ret + " mm"; document.getElementById("o-push").textContent = P.push + " mm"; document.getElementById("o-cmd").textContent = P.cmd + " mm"; document.getElementById("o-tau").textContent = P.tau + " s"; document.getElementById("o-see").textContent = P.see + "% opaque"; document.getElementById("o-margin").textContent = P.margin + " mm"; document.getElementById("o-sens").textContent = P.sens === 0 ? "0 (off)" : `${P.sens}: ${sensDist()} mm`;  const m = MATS[P.mat]; document.getElementById("o-mat").textContent = `${m.tp} °C`;
   document.getElementById("l-soft").textContent = `Softened, >${m.tg} °C`; document.getElementById("l-liq").textContent = `Liquid, >${m.tl} °C`;
   document.getElementById("tticks").innerHTML = `<span>40</span><span>${m.tg} (Tg)</span><span>${m.tl} (liquid)</span><span>${m.tp} °C</span>`; }
 function bodyUI(){ const b = BODIES[P.body];
@@ -996,7 +1129,7 @@ function bodyUI(){ const b = BODIES[P.body];
 function rerun(){ setMat(P.mat); setHot(); bodyUI(); opUI(); layout(); buildDots(); simReset(); syncOut(); playing = true; go(0); }
 [["k-ret","ret"],["k-push","push"],["k-cmd","cmd"],["k-slr","slr"],["k-tau","tau"]].forEach(([id, k]) => document.getElementById(id).addEventListener("change", e => { P[k] = +e.target.value; rerun(); }));
 [["k-ret","ret"],["k-push","push"],["k-cmd","cmd"],["k-slr","slr"],["k-tau","tau"]].forEach(([id, k]) => document.getElementById(id).addEventListener("input", e => { P[k] = +e.target.value; syncOut(); }));
-document.getElementById("b-reset").onclick = () => { const keep = {body: P.body, hot: P.hot, blade: P.blade, band: P.band, buf: P.buf, lane: P.lane, jam: P.jam, see: P.see}; P = Object.assign({}, FACTORY, keep); document.getElementById("k-mat").value = P.mat; document.getElementById("k-start").value = "afc"; [["k-ret","ret"],["k-push","push"],["k-cmd","cmd"],["k-slr","slr"],["k-tau","tau"],["k-sens","sens"]].forEach(([id, k]) => document.getElementById(id).value = P[k]); applyStart(); rerun(); };
+document.getElementById("b-reset").onclick = () => { const keep = {body: P.body, hot: P.hot, blade: P.blade, band: P.band, buf: P.buf, lane: P.lane, jam: P.jam, see: P.see, cal: P.cal}; P = Object.assign({}, FACTORY, keep); document.getElementById("k-mat").value = P.mat; document.getElementById("k-start").value = "afc"; [["k-ret","ret"],["k-push","push"],["k-cmd","cmd"],["k-slr","slr"],["k-tau","tau"],["k-sens","sens"],["k-margin","margin"]].forEach(([id, k]) => document.getElementById(id).value = P[k]); applyStart(); rerun(); };
 const help = document.getElementById("help");
 document.getElementById("b-help").onclick = () => help.showModal();
 document.getElementById("b-help-x").onclick = () => help.close();
@@ -1021,6 +1154,9 @@ document.getElementById("k-jam").addEventListener("change", e => { P.jam = e.tar
 document.getElementById("k-lane").addEventListener("change", e => { P.lane = +e.target.value; rerun(); });
 document.getElementById("k-lext").addEventListener("change", async e => { P.lext = e.target.value; await loadLane(); rerun(); });
 document.getElementById("k-see").addEventListener("input", e => { P.see = +e.target.value; syncOut(); });
+document.getElementById("k-cal").addEventListener("change", e => { P.cal = e.target.value; setHash(); rerun(); });
+document.getElementById("k-margin").addEventListener("input", e => { P.margin = +e.target.value; syncOut(); });
+document.getElementById("k-margin").addEventListener("change", e => { P.margin = +e.target.value; rerun(); });
 document.getElementById("k-sens").addEventListener("input", e => { P.sens = +e.target.value; syncOut(); });
 document.getElementById("k-sens").addEventListener("change", e => { P.sens = +e.target.value; rerun(); });
 document.getElementById("k-start").addEventListener("change", () => { applyStart(); rerun(); });
@@ -1029,6 +1165,6 @@ function applyStart(){ const sel = document.getElementById("k-start"), at = HD()
   if (sel.value === "at"){ P.ret = at[0]; P.push = at[1]; } else { P.ret = FACTORY.ret; P.push = FACTORY.push; }
   document.getElementById("k-ret").value = P.ret; document.getElementById("k-push").value = P.push;
   document.getElementById("o-start").textContent = at ? `AT: ${at[0]} / ${at[1]}` : "none listed"; }
-async function start(){ applyStart(); document.getElementById("k-cp").value = PCOL.p; document.getElementById("k-ca").value = PCOL.a; const h = (location.hash || "").slice(1); if (OPS[h]) OP = h; await Promise.all([loadBody(), loadBuffer(), loadHub(), loadLane()]); document.getElementById("k-lext").value = P.lext; setHot(); bodyUI(); opUI(); setMat(P.mat); layout(); buildDots(); simReset(); syncOut(); view.balls = BALLS.map(b => cx(b.z) + Math.min(W0, bore(b.z), gapw(b.z))/2 + BALL_R); go(0); requestAnimationFrame(frame); }
+async function start(){ applyStart(); document.getElementById("k-cp").value = PCOL.p; document.getElementById("k-ca").value = PCOL.a; const h = (location.hash || "").slice(1), hc = /^cal-(hub|bowden|stn|unload|cutter)$/.exec(h); if (OPS[h]) OP = h; else if (hc){ OP = "cal"; P.cal = hc[1]; document.getElementById("k-cal").value = P.cal; } await Promise.all([loadBody(), loadBuffer(), loadHub(), loadLane()]); document.getElementById("k-lext").value = P.lext; setHot(); bodyUI(); opUI(); setMat(P.mat); layout(); buildDots(); simReset(); syncOut(); view.balls = BALLS.map(b => cx(b.z) + Math.min(W0, bore(b.z), gapw(b.z))/2 + BALL_R); go(0); requestAnimationFrame(frame); }
 start();
 </script>

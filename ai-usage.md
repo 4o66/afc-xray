@@ -5,7 +5,7 @@
 Claude Opus 5.5 (Anthropic), working through Claude Code. It did all of the following, in one working session
 directed by the repository owner:
 
-- extracting and rendering the CAD;
+- extracting and rendering the CAD (later sessions, also Claude Opus 5.5, added tabs, including Calibration);
 - reading the AFC source and config to build the sequence;
 - the heat model;
 - writing the page, the scripts and these docs.
@@ -92,6 +92,15 @@ directed by the repository owner:
   (`docs/stylesheets/extra.css` in AT-Documentation); AT publishes no official part colors, so this is the owner's "AT
   green/gold" taken from the closest published source. The recolor masks come from the same pipeline run with `MASK=1`,
   so they match each image's crop exactly; recolored drawings were compared with the default ones in a browser.
+- **Calibration tab:** the routines were read in AFC's DEV branch (`AFC_functions.py`: `CALIBRATE_AFC`,
+  `AFC_TOOLHEAD_CALIBRATION`, `AFC_TOOL_STN_CALIBRATION`, `AFC_TOOL_STN_UNLOAD_CALIBRATION`, `AFC_CUTTER_CALIBRATION`;
+  `AFC_BoxTurtle.py`: `calibrate_lane`, `calibrate_bowden`, `calibrate_hub`; `AFC.py`: `load_sequence` with
+  `load_to_gears`; `AFC_CUT`), and compared with v1.2.0-5 to say what DEV changed. Every routine was run headless for
+  every body and hub, checking the narration for missing values; the other tabs were rerun the same way. The cutter
+  routine was checked press by press against the blade position. A first version took the blade as free once the
+  formerly liquid plastic was above it; checking the model showed 1.1 to 1.5 mm of cold plastic still at the blade, so
+  the routine now states its assumption (the melt stays in the hotend) instead. The owner's PR #929 (buffer multiplier
+  from the live switch state) is reflected in the Toolhead load tab's last step.
 - **Page:** the script was syntax-checked, and the heat model was run headless (`tools/sweep/`) to confirm the
   numbers in the README. The page was loaded in a browser to check for console errors.
 
@@ -102,5 +111,8 @@ directed by the repository owner:
 - Melt behavior is a simple volume-keeping stretch rule.
 - Head travel times are estimates.
 - Some vendor geometry was identified by shape, not by name.
+- The Calibration tab follows AFC's DEV branch as of 2026-11-27, which can change before a release. Its press counts
+  assume a person who presses the coarse button until something happens, backs up once and goes on in fine steps; the
+  1.5 s between presses is an estimate. The cutter routine rests on the stated melt assumption.
 - The jam timeline uses a steady 2.5 mm/s print rate; the spool timeline's prep-to-load distance and the no-switch load's
   gap at the gears are examples, marked as such on the page.
