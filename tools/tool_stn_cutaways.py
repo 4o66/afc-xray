@@ -3,17 +3,21 @@
 # FilamATrix Stealthburner CW2 + Phaetus Rapido V2 UHF, meshes from afc-xray (github.com/4o66/afc-xray, cad/ is GPL-3.0).
 # Stdlib only (no numpy). Sections the meshes with the plane Y = 0 through the filament axis (afc-xray's convention:
 # X across, Z up, mm, drawing frame), fills each cut face with a hatch, draws the filament states, labels everything,
-# and asserts the labeling rules before writing SVG. PNGs are made from the SVGs with Inkscape.
+# and asserts the labeling rules before writing SVG. Raster copies are rendered from the SVGs with Inkscape, then
+# converted to lossless WebP with cwebp (libwebp), the format the AFC docs use; --format png keeps the PNG instead.
 #
-# Usage: python3 tools/tool_stn_cutaways.py [--afc-xray PATH] [--out DIR] [--no-png] [--png-width PX]
+# Usage: python3 tools/tool_stn_cutaways.py [--afc-xray PATH] [--out DIR] [--format webp|png] [--svg-only]
+#        [--width PX]
 import sys, os, json, re, math, subprocess, argparse, zipfile, struct, ast, array
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--afc-xray", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap.add_argument("--out", default="build/tool_stn")
-ap.add_argument("--no-png", action="store_true")
+ap.add_argument("--format", choices=("webp", "png"), default="webp")
+ap.add_argument("--svg-only", "--no-raster", "--no-png", dest="svg_only", action="store_true")
 ap.add_argument("--inkscape", default="inkscape")
-ap.add_argument("--png-width", type=int, default=2600)
+ap.add_argument("--cwebp", default="cwebp")
+ap.add_argument("--width", "--png-width", dest="width", type=int, default=2600)
 ARGS = ap.parse_args()
 CAD = os.path.join(ARGS.afc_xray, "cad") + "/"
 os.makedirs(ARGS.out, exist_ok=True)
@@ -746,9 +750,15 @@ if __name__ == "__main__":
         print(f"{key}: {path}  bowden seat Z {fz(SETUPS[key]['seat'], 1)} from nozzle face (drawing frame {SETUPS[key]['seat']}, scan {SETUPS[key]['seat_raw']}), callouts {nb}, leaders {nl}, checks {nchk}")
         if opens: print("  open section chains (not filled):", opens)
         print("  filament edge inside a part section (zmin, zmax, samples):", fit or "none")
-        if not ARGS.no_png:
+        if not ARGS.svg_only:
             png = path[:-4] + ".png"
-            subprocess.run([ARGS.inkscape, "--export-type=png", "--export-width=%d" % ARGS.png_width, "--export-background=#ffffff",
+            subprocess.run([ARGS.inkscape, "--export-type=png", "--export-width=%d" % ARGS.width, "--export-background=#ffffff",
                             "--export-background-opacity=1", f"--export-filename={png}", path], check=True,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            print("  ", png)
+            out = png
+            if ARGS.format == "webp":
+                out = path[:-4] + ".webp"
+                subprocess.run([ARGS.cwebp, "-quiet", "-lossless", "-z", "9", "-metadata", "none", png, "-o", out],
+                               check=True)
+                os.remove(png)
+            print("  ", out)
